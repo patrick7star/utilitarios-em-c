@@ -619,6 +619,18 @@ run-memoria:
 	@bin/tests/ut_memoria
 
 # === === ===  === === === === === === === === === === === === === === ====
+# 						 	Modulo Interpolação
+# === === ===  === === === === === === === === === === === === === === ====
+test-interpola:
+	g++ -I include/ -o bin/tests/ut-interpolocao-i \
+							 src/interpolacao/unitarios.cpp \
+							 build/interpola.o \
+		-Lbin/static -lbasico -lvisualiza	
+
+obj-interpola:
+	g++ -I./include -O3 -Os \
+		 -c -o build/interpola.o src/interpolacao/interpola.cpp
+# === === ===  === === === === === === === === === === === === === === ====
 # 						 	Modulo HashTable Referência
 # === === ===  === === === === === === === === === === === === === === ====
 EXE_HT_REF		= bin/tests/ut-hashtableref
