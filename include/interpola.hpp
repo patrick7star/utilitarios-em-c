@@ -7,7 +7,12 @@
  *   A implementação terá várias destas funções encapsuladas de forma que elas
  * estejam mais idiomaticas com o C++.
  */
+
+// Biblioteca padrão do C:
 #include <string>
+// API do Linux(Lib C):
+#include <sys/time.h>
+#include <time.h>
 
 namespace cru {
    extern "C" {
@@ -27,10 +32,19 @@ namespace idiomatico
 {
    namespace legivel 
    {
-      std::string valor(size_t);
-      std::string valor(ssize_t);
-      std::string valor(float);
-      std::string valor(double);
+      // Valores gigantes com várias digitos distribuitos em bastantes 
+      // classes.
+      std::string valor (size_t);
+      std::string valor (ssize_t);
+      std::string valor (float);
+      std::string valor (double);
+      // Tradução de alguns tipos de tempo do sistema:
+      std::string tempo (size_t);
+      std::string tempo (double);
+      std::string tempo (struct timespec);
+      std::string tempo (struct timeval);
+      // Tamanho em bytes.
+      std::string tamanho(size_t);
    }
    /*Nota: por motivos conflitantes com o que foi importado do C, ele ficará 
            no espaços aninhados que você vê, e tem chamada completa no

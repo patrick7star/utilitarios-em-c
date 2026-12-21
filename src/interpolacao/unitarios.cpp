@@ -24,19 +24,35 @@ TESTE o_gato_faz(void);
 TESTE atual_dimensao_da_tela_terminal(void);
 TESTE citando_objetos_coloridos(void);
 TESTE converte_grande_valor(void);
+TESTE converte_grandes_unidades_de_seg(void)
+{
+   size_t input_a[] = {519238, 15283, 11123, 1293583};
+   double input_b[] = {519.238, 1528.3, 111.23, 12935.83};
+   size_t input_c = 91825553173;
+
+   for (auto& X: input_a)
+      cout << X << " ===> " << idiomatico::legivel::tempo(X) << endl;
+
+   for (auto X: input_b)
+      cout << X << '\t' << "==> " << idiomatico::legivel::tempo(X) << endl;
+
+   cout << input_c << " ===> " << idiomatico::legivel::tamanho(input_c) 
+        << endl;
+}
 
 int main(int total, char* args[], char* envs[]) 
 {
    using namespace cru;
 
    executa_testes_b(
-      true, 5, 
+      true, 6, 
          Unit(imprime_100_numeros, true),
          Unit(o_gato_faz, true),
          Unit(atual_dimensao_da_tela_terminal, true),
          Unit(citando_objetos_coloridos, true),
-         Unit(converte_grande_valor, true)
-         );
+         Unit(converte_grande_valor, true),
+         Unit(converte_grandes_unidades_de_seg, true)
+      );
    #if defined(__unit_tests__) && defined(__linux__)
    #else
    #endif

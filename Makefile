@@ -621,10 +621,9 @@ run-memoria:
 # === === ===  === === === === === === === === === === === === === === ====
 # 						 	Modulo Interpolação
 # === === ===  === === === === === === === === === === === === === === ====
-test-interpola:
+test-interpola: obj-interpola
 	g++ -I include/ -o bin/tests/ut-interpolocao-i \
-							 src/interpolacao/unitarios.cpp \
-							 build/interpola.o \
+							 src/interpolacao/unitarios.cpp build/interpola.o \
 		-Lbin/static -lbasico -lvisualiza	
 
 obj-interpola:
