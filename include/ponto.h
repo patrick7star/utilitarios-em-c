@@ -10,12 +10,12 @@
  * vários 'pontos' de uma vez. Também haverá operações para este tipo
  * agrupado de dado.*/
 
+#ifndef PONTO_H
+#define PONTO_H
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
 
-#ifndef PONTO_H
-#define PONTO_H
  /* Representação das coordenadas 'y' e 'x', nesta ordem. */
  typedef struct coordenada_bidimensional { uint16_t y; uint16_t x; }
    Ponto, PONTO, ponto_t, Point;
