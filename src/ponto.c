@@ -213,6 +213,49 @@ ArrayPonto cria_array_ponto(size_t qtd, ...) {
 
    return pontos;
 }
+
+ Ponto ponto_novo (uint16_t y, uint16_t x)
+   { return cria_ponto(y, x); }
+
+ void ponto_imprime (Ponto self)
+   { imprime_ponto(self); }
+
+ char* ponto_stringfy (Ponto self)
+   { return ponto_to_str(self); }
+
+ uint16_t ponto_distancia (Ponto a, Ponto b) 
+   { return distancia_ponto(a, b); }
+
+ void ponto_imprime_array(ArrayPonto list, size_t length) 
+   { return imprime_array_ponto(list, length); }
+
+ // Tradução dos métodos e estruturas para o Inglês.
+ Point point_new(uint16_t y, uint16_t x)
+   { return ponto_novo(y, x); }
+
+ Point point_default(void) 
+   { return cria_default(); }
+
+ bool point_eq(Point self, Point other) 
+   { return eq_ponto(self, other); }
+
+ bool point_ne(Point self, Point other)
+   { return ne_ponto(self, other); }
+
+ void point_print(Point self)
+   { return imprime_ponto(self); }
+
+ void point_debug(Point self)
+   { imprime_ponto_debug(self); }
+
+ char* point_to_string(Point self)
+   { return ponto_to_str(self); }
+
+ uint16_t point_distance(Point self, Point other)
+   { return distancia_ponto(self, other); }
+
+ void point_print_array (ArrayPoint list, size_t length)
+   { ponto_imprime_array(list, length); }
    
 #if defined(_UT_PONTO)
 // biblioteca padrão em C(libs muito utilizadas.):

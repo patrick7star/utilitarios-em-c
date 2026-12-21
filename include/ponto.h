@@ -18,9 +18,9 @@
 #define PONTO_H
  /* Representação das coordenadas 'y' e 'x', nesta ordem. */
  typedef struct coordenada_bidimensional { uint16_t y; uint16_t x; }
-   Ponto, PONTO, ponto_t;
+   Ponto, PONTO, ponto_t, Point;
  // uma array do tipo Ponto, seu alocador e destruídor. 
- typedef Ponto* ArrayPonto;
+ typedef Ponto* ArrayPonto, *ArrayPoint;
 
  /* cria e destrói o 'Ponto'. */
  Ponto cria_ponto (uint16_t y, uint16_t x);
@@ -44,6 +44,28 @@
   * o inferior esquerdo. */
  ArrayPonto retangulo_vertices(Ponto p, Ponto q); 
  void imprime_array_ponto (ArrayPonto, size_t); 
+
+ /* Os mesmos métodos acima, porém com uma estrutura mais concisa de classe,
+  * que falta no C. 
+  */
+ Ponto      ponto_novo           (uint16_t y, uint16_t x);
+ ArrayPonto ponto_nova_array     (size_t qtd, ...);
+ void       ponto_imprime        (Ponto self);
+ char*      ponto_stringfy       (Ponto self);
+ uint16_t   ponto_distancia      (Ponto, Ponto); 
+ void       ponto_imprime_array  (ArrayPonto, size_t); 
+
+ // Tradução dos métodos e estruturas para o Inglês.
+ Point      point_new         (uint16_t y, uint16_t x);
+ Point      point_default     (void);
+ ArrayPoint point_new_array   (size_t qtd, ...);
+ bool       point_eq          (Point, Point); 
+ bool       point_ne          (Point, Point);
+ void       point_print       (Point self);
+ void       point_debug       (Point self);
+ char*      point_to_string   (Point self);
+ uint16_t   point_distance    (Point, Point); 
+ void       point_print_array (ArrayPoint, size_t); 
 
 #endif  // PONTO(ADT)
 
