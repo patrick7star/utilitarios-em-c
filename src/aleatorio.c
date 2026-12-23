@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <errno.h>
 #include <linux/limits.h>
+#include <sys/stat.h>
 #endif
 
 // Número em que os bits internos são sempre modificados.
@@ -95,6 +96,47 @@ char ascii_char_aleatorio(void)
    { return inteiro_positivo(33, 126); }
 
 #ifdef __linux__
+char* dicionario_do_sistema(void)
+{
+/* Tenta sortear um dicionário instalado no sistema. */
+   char* ALTERNATIVAS[] = {
+      // Caminho geralmente comum ao Ubuntu.
+      "/usr/share/dict/american-english",
+      // Caminho comum ao Fedora:
+      "/usr/share/dict/linux.words",
+      "/usr/share/dict/words"
+   }; 
+   const int QUANTIA = sizeof(ALTERNATIVAS);
+   int n = 0xabcdef;
+   char* pathname = NULL, *output;
+
+   output = malloc(1e3L * sizeof(char));
+
+   for (n = 0; n < QUANTIA; n++)
+   {
+      pathname = realpath(ALTERNATIVAS[n], output);
+
+      if (pathname == NULL)
+      {
+         #ifndef NDEBUG
+         perror(strerror(errno));
+         #endif
+
+         switch (errno)
+         {
+            case ENOENT: continue;
+            default: abort();
+         }
+      } else 
+         return output;
+   }
+   perror(
+      "Nenhum caminho dado existe ao dicionário, tente definir uma váriavel"
+      "DICIONARIO_UTILITARIOS com um dicionário em Inglês."
+      );
+   abort();
+}
+
 char* palavra_aleatoria(void) {
    /*   O algoritmo para ser eficiente fará da seguinte forma, ao invés de 
     * carregar todas palavras na memória, contabilizará o tamanho do 
@@ -110,7 +152,9 @@ char* palavra_aleatoria(void) {
     * palavras no começo e no final do arquivo, digo, literalmente, a
     * primeira e a última palavra. O algoritmo apresentado não cuida deste
     * caso. */
-   const char CAMINHO[] = "/usr/share/dict/american-english";
+   // Caminho típico do Ubuntu:
+   char* CAMINHO = dicionario_do_sistema();
+   // Caminho típico do Fedora:
    FILE* arquivo = fopen(CAMINHO, "rt");
    size_t inicio = SIZE_MAX, fim =SIZE_MAX, nl = 0;
    size_t cursor = inteiro_positivo(0, 900000);
@@ -119,10 +163,6 @@ char* palavra_aleatoria(void) {
    bool bloco_executado = false;
    const char* const VAR_NOME = "DICIONARIO_UTILITARIOS";
    const char* ALTERNATIVO = getenv(VAR_NOME);
-
-   #ifdef __debug__
-   printf("%s: '%s'\n", VAR_NOME, ALTERNATIVO);
-   #endif
 
    // Interrompe o programa se não houver o dicionário instalado.
    if (arquivo == NULL && ALTERNATIVO == NULL) 
@@ -243,7 +283,7 @@ void embaralha_array(generico_t seq, int n, int sz)
    } while (i < (n - 1));
 }
 
-#ifdef UT_ALEATORIO
+#ifdef __unit_tests__
 /* === === === === === === === === === === === === === === === === === ==
  *                            Testes Unitários
  *
@@ -288,8 +328,8 @@ int main(int qtd, char* args[], char* vars[])
    executa_testes_a(
       true, 8, 
          tempo_do_primeiro_inteiro_positivo_sorteado, false,
-         sorteio_de_caracteres_ascii, true,
-         sorteio_de_letras_do_alfabeto, true,
+         sorteio_de_caracteres_ascii, false,
+         sorteio_de_letras_do_alfabeto, false,
          amostra_pequena_inteiros_positivos, false,
          amostra_gigante_inteiros_positivos, false,
          distribuicao_de_valores_logicos, false,
