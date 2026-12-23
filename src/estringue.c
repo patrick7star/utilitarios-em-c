@@ -166,7 +166,7 @@ ListaStrings split_once(const char* string, const char PADRAO) {
  * que ocorrem na primeira ocorrência de busca neste 'spliting'. */
    const int sz = sizeof(char*), szChar = sizeof(char);
    ListaStrings Out;
-   char* cursor = strchr(string, PADRAO);
+   char* cursor = strchr((char*)string, PADRAO);
    ptrdiff_t m, n;
 
    if (cursor == NULL)
@@ -192,7 +192,7 @@ ListaStrings split_once(const char* string, const char PADRAO) {
 static char* ultima_ocorrencia
   (const char* restrict s, const char* restrict p)
 {
-   char* ptr = strstr(s, p);
+   char* ptr = strstr((char*)s, p);
    char* old = NULL;
    int t = strlen(p);
 
@@ -258,7 +258,7 @@ ListStr split_matches(const char* string, const char* PATTERN)
    const int M = strlen(PATTERN);
    // Posições dos 'padrões' e cursores necessários.
    int posicoes[N], p = 0, m = 0, n = 0;
-   char* ptr = strstr(string, PATTERN);
+   char* ptr = strstr((char*)string, PATTERN);
    const int size = sizeof(char**);
    char* input = (char*)string;
    ListStr output = {NULL, 0};
