@@ -312,12 +312,12 @@ EXE_RANDOM = bin/tests/ut-aleatorio
 all-aleatorio: obj-aleatorio test-aleatorio lib-aleatorio
 
 obj-aleatorio:
-	@$(CC) -O3 -Os -I$(HEADERS) -Wall -Werror \
+	@$(CC) -O3 -Os -I$(HEADERS) -Wall -Werror -DNDEBUG \
 		-c -o build/aleatorio.o src/aleatorio.c
 	@echo "Gerou o arquivo objeto 'aleatorio.o' em 'build'."
 
 test-aleatorio:
-	@$(CC) -I$(HEADERS) -Wall -O0 -D__debug__ -DUT_ALEATORIO \
+	@$(CC) -I$(HEADERS) -Wall -O0 -D__unit_tests__ \
 		-c -o build/aleatorio-test.o src/aleatorio.c
 	@echo "Gerado o objeto aleatorio-test.o em 'build'."
 	@$(CC) -I$(HEADERS) -o $(EXE_RANDOM) build/aleatorio-test.o \
